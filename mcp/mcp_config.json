@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest",
+        "--headless",
+        "--isolated"
+      ],
+      "env": {
+        "PLAYWRIGHT_TIMEOUT": "30000"
+      }
+    },
+    "kafka": {
+      "command": "python",
+      "args": [
+        "-m",
+        "nexus_qa.mcp_servers.kafka_mcp"
+      ],
+      "env": {
+        "PYTHONPATH": "src",
+        "KAFKA_MODE": "local",
+        "KAFKA_BOOTSTRAP_SERVERS": "localhost:9092"
+      }
+    },
+    "sql": {
+      "command": "python",
+      "args": [
+        "-m",
+        "nexus_qa.mcp_servers.sql_mcp"
+      ],
+      "env": {
+        "PYTHONPATH": "src",
+        "SQL_DATABASE_URL": "sqlite:///./testbed_mcp.db"
+      }
+    },
+    "sap": {
+      "command": "python",
+      "args": [
+        "-m",
+        "nexus_qa.mcp_servers.sap_mcp"
+      ],
+      "env": {
+        "PYTHONPATH": "src",
+        "SAP_ODATA_BASE_URL": "http://127.0.0.1:8765/sap/opu/odata/sap/API_SALES_ORDER_SRV"
+      }
+    }
+  }
+}

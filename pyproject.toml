@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexus-qa-bdd-mcp"
+version = "0.2.0"
+description = "Markdown Multi-Agent + Cucumber BDD + MCP Test Automation Suite for API, Kafka, SAP/Fiori, SQL, and Git"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+    "httpx>=0.27",
+    "playwright>=1.48",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "pytest-bdd>=9.0",
+    "SQLAlchemy>=2.0",
+    "beautifulsoup4>=4.12",
+    "python-dotenv>=1.0",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+kafka = ["confluent-kafka>=2.5"]
+postgres = ["psycopg2-binary>=2.9"]
+dev = ["ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+markers = [
+    "nexus-qa: Nexus QA Cucumber BDD scenarios",
+    "API: REST API domain tests",
+    "API-BDD: API Cucumber scenarios",
+    "KAFKA: Kafka streaming domain tests",
+    "KAFKA-BDD: Kafka Cucumber scenarios",
+    "SAP: SAP Fiori UI & OData tests",
+    "SAP-BDD: SAP Cucumber scenarios",
+    "SQL: SQL persistence tests",
+    "SQL-BDD: SQL Cucumber scenarios",
+    "GIT: Git governance tests",
+    "GIT-BDD: Git Cucumber scenarios",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

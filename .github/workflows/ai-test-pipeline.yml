@@ -1,0 +1,42 @@
+name: Nexus QA Cucumber & MCP Pipeline
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  cucumber-mcp-suite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js (for Playwright MCP)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies and Playwright browser
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          playwright install chromium
+
+      - name: Lint framework and test suite
+        run: python -m ruff check src tests testbed
+
+      - name: Execute Cucumber BDD, MCP & SAP Self-Healing Suite
+        run: python -m pytest --junitxml=junit-results.xml
+
+      - name: Upload JUnit Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-mcp-junit
+          path: junit-results.xml

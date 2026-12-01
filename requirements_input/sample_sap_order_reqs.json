@@ -1,0 +1,86 @@
+{
+  "requirements": [
+    {
+      "req_id": "REQ-SAP-101",
+      "title": "SAP Fiori Manage Sales Orders Creation",
+      "description": "Users create Sales Orders in SAP Fiori UI5 app with customer, material, and quantity validation.",
+      "jira_epic": "SAP-ORDER-EPIC",
+      "risk": "CRITICAL",
+      "domains": ["SAP"],
+      "acceptance_criteria": [
+        {
+          "ac_id": "AC-101-1",
+          "description": "Valid customer, material, and positive quantity creates a Sales Order in Fiori UI.",
+          "domains": ["SAP"],
+          "boundary_values": ["min=1"]
+        }
+      ],
+      "tags": ["sap-fiori", "ui5", "smoke"]
+    },
+    {
+      "req_id": "REQ-API-102",
+      "title": "Sales Order REST & SAP OData API Validation",
+      "description": "POST /orders REST API and SAP OData A_SalesOrder validate input quantities and return 201 or 422.",
+      "jira_epic": "SAP-ORDER-EPIC",
+      "risk": "CRITICAL",
+      "domains": ["API"],
+      "acceptance_criteria": [
+        {
+          "ac_id": "AC-102-1",
+          "description": "POST /orders persists valid order and rejects non-positive quantity with HTTP 422.",
+          "domains": ["API"],
+          "boundary_values": ["min=1", "zero=0", "negative=-1"]
+        }
+      ],
+      "tags": ["api", "odata", "contract"]
+    },
+    {
+      "req_id": "REQ-KAFKA-103",
+      "title": "Kafka OrderCreated Event Streaming",
+      "description": "Every newly created Sales Order publishes an OrderCreated CloudEvent to Kafka topic sap.orders.created.",
+      "jira_epic": "SAP-ORDER-EPIC",
+      "risk": "HIGH",
+      "domains": ["KAFKA"],
+      "acceptance_criteria": [
+        {
+          "ac_id": "AC-103-1",
+          "description": "Kafka topic sap.orders.created receives OrderCreated event matching schema v1.0.",
+          "domains": ["KAFKA"]
+        }
+      ],
+      "tags": ["kafka", "streaming"]
+    },
+    {
+      "req_id": "REQ-SQL-104",
+      "title": "SQL Persistence & Financial Total Integrity",
+      "description": "Created orders are persisted in the SQL sales_orders table with exact total_amount calculation.",
+      "jira_epic": "SAP-ORDER-EPIC",
+      "risk": "HIGH",
+      "domains": ["SQL"],
+      "acceptance_criteria": [
+        {
+          "ac_id": "AC-104-1",
+          "description": "SQL row in sales_orders has status CREATED and accurate quantity * unit_price total.",
+          "domains": ["SQL"]
+        }
+      ],
+      "tags": ["sql", "data-integrity"]
+    },
+    {
+      "req_id": "REQ-GIT-105",
+      "title": "Git Traceability & Self-Healing PR Governance",
+      "description": "Generated and self-healed test artifacts are version-controlled in Git with clean branch history.",
+      "jira_epic": "QA-DEVOPS-EPIC",
+      "risk": "MEDIUM",
+      "domains": ["GIT"],
+      "acceptance_criteria": [
+        {
+          "ac_id": "AC-105-1",
+          "description": "Git repository tracks test artifacts and isolates self-healing updates on ai-heal branches.",
+          "domains": ["GIT"]
+        }
+      ],
+      "tags": ["git", "devops"]
+    }
+  ]
+}
